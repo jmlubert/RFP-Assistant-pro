@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+set -e
+
+REPO="rfp-platform"
+echo "→ Création du projet: $REPO"
+rm -rf "$REPO"
+mkdir -p "$REPO"/{backend,frontend,scripts,.github/workflows}
+
+########################################
+# Root files
+########################################
+cat > "$REPO/.gitignore" << 'EOF'
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Node/Next
+node_modules/
+.next/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.DS_Store
+
+# Editors
+*.swp
+.idea/
+.vscode/
+
+# Build artifacts
+dist/
+build/
+*.zip
+EOF
+
+cat > "$REPO/.env.example" << 'EOF'
+# Clé OpenAI (si tu branches le vrai modèle)
+OPENAI_API_KEY=sk-xxx
+
+# URL backend pour le frontend (service docker)
+NEXT_PUBLIC_API=http://backend:8000
+EOF
+
+cat > "$REPO/README.md" << 'EOF'
+# RFP Platform (Assistant RFP Pro)
+
+Plateforme web pour analyser des RFP ligne par ligne, générer un tableau de faisabilité, des réponses rédigées prêtes à coller, des exports Word/Excel, un export **site statique**, et proposer des ISV (éditeurs tiers) si besoin.
+
+## Démarrage rapide (dev hot-reload)
+
+```bash
+make dev
+# Frontend: http://localhost:3000
+# Backend:  http://localhost:8000/docs
